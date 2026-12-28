@@ -47,6 +47,87 @@ it and flip the switch to keep your Mac awake.
 
 Don't see it in your Dock? That's normal. Onigiri lives only in your menu bar.
 
+## AI agents
+
+Let your AI agent keep your Mac awake while it works, and let it nap again when
+it's done. Works with Claude Code, Codex, Gemini CLI and other agents that run on
+your Mac. (Chat apps in a browser, such as ChatGPT on the web, can't use it: they
+can't run anything on your Mac.)
+
+### Set it up once (about a minute)
+
+1. In Onigiri, open **Settings → Sessions → Use with AI Agents** and click
+   **Copy Setup Prompt**.
+2. Paste it into your agent.
+3. Your agent asks you to run one command. Run it. (In Claude Code, type it in
+   the chat with `!` in front. Anywhere else, paste it into Terminal.)
+
+That's it, for every project and every chat. You don't repeat it.
+
+### What setup does
+
+Setup adds a short note, "Keeping the Mac awake", to each agent's global
+instructions file: the file your agent reads at the start of every session.
+
+| Agent | File setup writes to |
+|---|---|
+| Claude Code | `~/.claude/CLAUDE.md` |
+| Codex | `~/.codex/AGENTS.md` |
+| Gemini CLI | `~/.gemini/GEMINI.md` |
+
+- **It only adds the note.** Everything else in those files stays as it is, and
+  it backs up each file before changing it.
+- **It tells you what it did,** for example `found Codex: added note to
+  ~/.codex/AGENTS.md`.
+- **Running it again is safe.** It says "already up to date" instead of adding a
+  second note.
+- **You run it, not your agent.** Changing an agent's own instructions is your
+  call, so the setup prompt asks your agent to hand the command to you.
+- **Using another agent** (Cursor, for example)? Paste the note from the
+  [agent setup guide](AGENT_SETUP.md) into its global rules.
+
+### What happens after
+
+When a task looks long (a build, a test run, a download), your agent switches
+Onigiri on. Onigiri naps again by itself when the task or the agent finishes, so
+your Mac is never left awake by accident.
+
+- **You stay in charge.** Clicking the menu bar icon, the switch or your keyboard
+  shortcut always takes over.
+- **Several agents at once?** Onigiri stays awake until every one is done.
+- **Battery low?** If Battery Guard is on, agent requests are turned down.
+- **Closing the lid** still sleeps the Mac, as usual.
+
+### Agent commands
+
+Your agent uses these. You can too, in Terminal.
+
+| Command | What it does |
+|---|---|
+| `onigiri run -- <command>` | Run the command and stay awake until it finishes, then nap. Best for long tasks. |
+| `onigiri on --while <pid>` | Stay awake while that process runs (up to 4 hours). |
+| `onigiri on` | Stay awake for up to 4 hours. |
+| `onigiri on --for <time>` | Stay awake for that long: `90m`, `2h`, `1h30m` (1 minute to 8 hours). |
+| `onigiri status` | Say whether the Mac is being kept awake. |
+| `onigiri setup` | Set up your AI agents. |
+| `onigiri setup --undo` | Remove what setup added. |
+| `onigiri help` | Show every command, with examples. |
+
+Installed with Homebrew? `onigiri` works in Terminal as is. Dragged the app to
+Applications? Use the full path, for example
+`/Applications/Onigiri.app/Contents/Helpers/onigiri status`.
+
+### Remove it
+
+Run this in Terminal. It takes out only the note setup added:
+
+```
+/Applications/Onigiri.app/Contents/Helpers/onigiri setup --undo
+```
+
+Developers: exit codes, outputs and manual setup are in the
+[agent setup guide](AGENT_SETUP.md).
+
 ## FAQ
 
 **Why did you build this?**
