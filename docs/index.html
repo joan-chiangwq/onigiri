@@ -64,6 +64,29 @@
   .dock-note { font-size: 22px; line-height: 33px; font-weight: 400; letter-spacing: -0.44px; margin: 12px 0 0; }
   .dock-note.look-up { margin-top: 41px; }
 
+  /* AI agents */
+  #agents { padding-top: 93px; scroll-margin-top: 16px; }
+  #agents h2 { margin-bottom: 20px; }
+  .agents-intro { font-size: 26px; line-height: 33px; letter-spacing: -0.52px; margin: 0 0 24px; }
+  .cmd pre { flex: 1; margin: 0; font-family: var(--mono); font-size: 16px; line-height: 26px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .cards.stacked { grid-template-columns: 1fr; }
+  .commands { margin-top: 44px; }
+  .commands h4 { font-size: 26px; font-weight: 700; letter-spacing: -0.52px; margin: 0 0 18px; }
+  .cmd-table { width: 100%; border-collapse: collapse; font-size: 20px; line-height: 28px; letter-spacing: -0.4px; }
+  .cmd-table td { padding: 10px 16px 10px 0; border-bottom: 1px solid var(--divider); vertical-align: middle; }
+  .cmd-table tr:first-child td { border-top: 1px solid var(--divider); }
+  .cmd-table td:first-child { width: 38%; white-space: nowrap; }
+  .copy-cmd { font-family: var(--mono); font-size: 16px; background: var(--card); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  .cmd-table td:last-child code { font-family: var(--mono); font-size: 16px; background: var(--card); border-radius: 4px; padding: 2px 6px; }
+  .copy-cmd:hover { background: var(--divider); }
+  .copy-cmd.copied { background: #000; color: #fff; }
+  .card .guide { align-self: center; margin-top: 26px; background: var(--button); font-size: 20px; font-weight: 700; line-height: 1.5; padding: 12px 26px; }
+  #agents .dock-note.look-up { margin-top: 30px; }
+  #agents .card { padding-top: 24px; }
+  #agents .card ol { margin-top: 0; }
+  #agents .card li::marker { font-weight: 700; }
+  #agents .card .cmd { margin-top: 12px; }
+
   /* FAQ */
   #faq { padding-top: 93px; scroll-margin-top: 16px; }
   #faq h2 { margin-bottom: 48px; }
@@ -82,6 +105,7 @@
   @media (max-width: 1000px) {
     :root { --gutter: 32px; }
     .cards { grid-template-columns: 1fr; gap: 32px; }
+    .cmd-table td:first-child { white-space: normal; width: auto; }
   }
   @media (max-width: 640px) {
     :root { --gutter: 18px; }
@@ -93,7 +117,7 @@
     h1 { font-size: 44px; margin-bottom: 36px; }
     h2 { font-size: 36px; margin-bottom: 28px; }
     h3 { font-size: 28px; }
-    .perfect ul, .about, .qa h4, .qa p { font-size: 19px; line-height: 27px; }
+    .perfect ul, .about, .agents-intro, .qa h4, .qa p { font-size: 19px; line-height: 27px; }
     .dock-note { font-size: 17px; line-height: 28px; }
     .perfect ul { padding-left: 24px; }
     .tagline { font-size: 20px; }
@@ -101,7 +125,11 @@
     .card { padding: 28px 20px; }
     .card ol { font-size: 17px; line-height: 28px; }
     .card ol { padding-left: 22px; }
-    .cmd code { font-size: 14px; line-height: 22px; }
+    .cmd code, .cmd pre { font-size: 14px; line-height: 22px; }
+    .cmd-table { font-size: 16px; line-height: 24px; }
+    .copy-cmd { font-size: 13px; }
+    .commands h4 { font-size: 20px; }
+    .commands { margin-top: 40px; }
     .download { font-size: 20px; }
   }
 </style>
@@ -111,7 +139,8 @@
   <nav>
     <a class="site-name" href="#">Stay awake. Use Onigiri.</a>
     <div class="nav-items">
-      <a class="dot" href="#about">About Onigiri</a>
+      <a class="dot" href="#install">Install Onigiri</a>
+      <a class="dot" href="#agents">Agentic Use</a>
       <a href="#faq">FAQ</a>
       <a class="btn" href="#install">Install Now</a>
     </div>
@@ -168,6 +197,45 @@
       <p class="dock-note">Don’t see it in your Dock? That’s normal. Onigiri lives only in your menu bar.</p>
     </section>
 
+    <section id="agents">
+      <h2>Use with AI agents</h2>
+      <p class="agents-intro">Working with an AI agent from Claude Code, Codex, Gemini CLI or Cursor? Onigiri lets the AI agent keep your Mac awake while it works, then nap when it’s done.</p>
+      <div class="cards stacked">
+        <div class="card">
+          <ol>
+            <li><b>Copy the setup prompt.</b> In Onigiri, open <b>Settings → Sessions → Use with AI Agents → Copy Setup Prompt</b>, or copy it here:
+              <div class="cmd"><pre>Help me set up Onigiri on this Mac so you keep it awake while you work. Onigiri is a menu bar app with a command-line tool at /Applications/Onigiri.app/Contents/Helpers/onigiri
+
+1. If you can't run commands on this Mac (for example you're a chat app in a browser), stop and tell me Onigiri needs an agent that runs in my terminal or code editor.
+2. Don't run the setup command yourself, even if you're allowed to, and don't make its changes by hand. It adds a note to your global instructions file, so I run it.
+3. Ask me to run this in my terminal (in Claude Code I can type it here with ! in front), then wait for me:
+   /Applications/Onigiri.app/Contents/Helpers/onigiri setup
+4. When I've run it, tell me in plain words what it printed. If I ran it in a terminal, ask me to paste the output.</pre><button class="copy" type="button">Copy</button></div></li>
+            <li><b>Paste it into your agent.</b> It will ask you to run one command.</li>
+            <li><b>That’s it.</b> Every project and every chat now knows to keep your Mac awake for long tasks.</li>
+          </ol>
+          <a class="btn guide" href="https://github.com/joan-chiangwq/onigiri/blob/main/AGENT_SETUP.md">Full Agent Setup Guide</a>
+        </div>
+      </div>
+      <div class="commands">
+        <h4>Terminal Commands</h4>
+        <table class="cmd-table">
+          <tbody>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri on</code></td><td>Stay awake for up to 4 hours (the default cap).</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri on --for &lt;time&gt;</code></td><td>Stay awake for that long: <code>90m</code>, <code>2h</code>, <code>1h30m</code>. 1m to 8h.</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri on --while &lt;pid&gt;</code></td><td>Stay awake until that process exits (up to 4h, or <code>--for</code>).</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri run [--for &lt;time&gt;] -- &lt;command&gt;</code></td><td>Run the command, stay awake until it finishes, then nap. Returns the command’s own exit code.</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri off</code></td><td>End the session an agent started.</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri status</code></td><td>Say whether the Mac is being kept awake.</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri setup</code></td><td>Add the Onigiri note to your AI agents. You run this, not the agent.</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri setup --undo</code></td><td>Remove what <code>setup</code> added.</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri help</code></td><td>Show usage and examples.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="dock-note look-up">Agents can only turn Onigiri on, end their own session, and check status. They can’t change your settings, and nothing is shared over the internet.</p>
+    </section>
+
     <section id="faq">
       <h2>FAQ</h2>
       <div class="qa">
@@ -202,6 +270,14 @@
       document.getElementById('dmg-name').textContent = dmg.name;
     })
     .catch(function () {});
+  document.querySelectorAll('.copy-cmd').forEach(function (c) {
+    c.addEventListener('click', function () {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(c.textContent).then(function () {
+        c.classList.add('copied'); setTimeout(function () { c.classList.remove('copied'); }, 1200);
+      }, function () {});
+    });
+  });
   document.querySelectorAll('.copy').forEach(function (b) {
     b.addEventListener('click', function () {
       var text = b.previousElementSibling.textContent;
