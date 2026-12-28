@@ -3,21 +3,21 @@
     <channel>
         <title>Onigiri</title>
         <item>
-            <title>3.0.1</title>
-            <pubDate>Tue, 24 Nov 2026 01:14:08 +0800</pubDate>
-            <sparkle:version>3.0.1</sparkle:version>
-            <sparkle:shortVersionString>3.0.1</sparkle:shortVersionString>
+            <title>3.1</title>
+            <pubDate>Mon, 28 Dec 2026 18:32:22 +0800</pubDate>
+            <sparkle:version>3.1</sparkle:version>
+            <sparkle:shortVersionString>3.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h2>Onigiri 3.0.1</h2>
-<p>Onigiri now has one home. Downloads, updates and the Homebrew install all live in one place: <a href="https://github.com/joan-chiangwq/onigiri"><b>github.com/joan-chiangwq/onigiri</b></a></p>
+            <description><![CDATA[<h2>Onigiri 3.1</h2>
+<p>Your AI agents can now keep your Mac awake while they work.</p>
 <ul>
-<li><b>Installed with Homebrew?</b> Paste this into Terminal once. It reinstalls Onigiri from the new home. Your settings are kept.
-<pre><code>brew update && brew untap --force joan-chiangwq/onigiri && brew tap joan-chiangwq/onigiri https://github.com/joan-chiangwq/onigiri && brew trust joan-chiangwq/onigiri && brew install --cask onigiri</code></pre>
-After that, <code>brew upgrade --cask onigiri</code> works as usual.</li>
-<li><b>Downloaded Onigiri directly?</b> You're all set. This update moves you over automatically.</li>
+<li><b>Works with AI agents.</b> Claude Code, Codex, Gemini CLI and other agents that run on your Mac can switch Onigiri on for long tasks. It naps again by itself when they're done. To set it up, open <b>Settings → Sessions → Use with AI Agents</b>, click <b>Copy Setup Prompt</b> and paste it into your agent. You stay in charge: clicking the menu bar icon always takes over. <a href="https://github.com/joan-chiangwq/onigiri#ai-agents">How it works</a></li>
+<li><b>Keyboard shortcut.</b> Toggle Onigiri from anywhere with <b>⌃⌥O</b>. Change it in <b>Settings → Keyboard</b>.</li>
+<li><b>A fresher look.</b> A new time picker, a tidier Duration menu and a shortcut recorder that matches macOS.</li>
+<li><b>Installed with Homebrew?</b> Run <code>brew upgrade --cask onigiri</code> to add the <code>onigiri</code> command to Terminal.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/joan-chiangwq/onigiri/releases/download/v3.0.1/Onigiri-3.0.1.dmg" length="3377949" type="application/octet-stream" sparkle:edSignature="Y1mAX7zz9uOgMzZhVMxKUAw+WRb1YsSzFmCFQr3YyEMnHYc/zVMlzvta9O3JxClaupm3UhhsNrdXKcwzrq6DDw=="/>
+            <enclosure url="https://github.com/joan-chiangwq/onigiri/releases/download/v3.1/Onigiri-3.1.dmg" length="3715974" type="application/octet-stream" sparkle:edSignature="ZyEJTY7EYLJygVMRCwdL2QzdepJQnO3Ja0Pr6Sr+cDyV6bYtCcGUXKaaSuykinyJoS8qhDIO5vIbxgEAu0tuBw=="/>
         </item>
     </channel>
 </rss>
