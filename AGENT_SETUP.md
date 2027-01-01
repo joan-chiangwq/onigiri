@@ -1,6 +1,6 @@
 # Agent setup guide
 
-How to let an AI agent (Claude Code, Codex, Gemini CLI, Cursor, or any agent that
+How to let an AI agent (Claude Code, Codex, Cursor, or any agent that
 can run a terminal command) keep your Mac awake with Onigiri, and let it nap again when
 the work is done.
 
@@ -44,19 +44,20 @@ reason, and an agent with the older note is refused until it has the new one.
 
 | Command | What it does |
 |---|---|
-| `onigiri on --reason <why>` | Stay awake for up to 4 hours (the default cap). |
-| `onigiri on --reason <why> --for <time>` | Stay awake for that long: `90m`, `2h`, `1h30m`. 1m to 8h. |
-| `onigiri on --reason <why> --while <pid>` | Stay awake while that process runs (up to 4h, or `--for`). |
-| `onigiri run [--reason <why>] [--for <time>] -- <command>` | Run the command, stay awake until it finishes, then nap. Returns the command's own exit code. |
-| `onigiri done --while <pid>` | End your own `on --while` request, without touching anyone else's. |
-| `onigiri off` | End every session agents started. |
+| `onigiri run -- <command>` | Run the command, stay awake until it finishes, then nap. The command is the reason. Returns the command's own exit code. |
+| `onigiri run --reason "<why>" --for <time> -- <command>` | The same, with your own reason, or a time limit for tasks longer than 4 hours. |
+| `onigiri on --reason "<why>"` | Stay awake for up to 4 hours. Every request needs a reason. |
+| `onigiri on --reason "<why>" --for <time>` | Stay awake for that long: `90m`, `2h`, `1h30m`. 1m to 8h. |
+| `onigiri on --reason "<why>" --while <pid>` | Stay awake while that process runs, for example `$PPID` or `$!` (up to 4h, or `--for`). |
+| `onigiri on --reason "<why>" --while agent` | Stay awake only while the agent asking is running. |
+| `onigiri done --while agent` | The agent ends its own request when it's finished (or `--while <pid>`). |
+| `onigiri off` | End every session agents started. Sessions you started stay on. |
 | `onigiri status` | Say whether the Mac is being kept awake, and why. |
-| `onigiri setup` | Add the Onigiri note and message hook to your AI agents. You run this, not the agent. |
-| `onigiri setup --status-bar` | Also show why in Claude Code's status bar. |
-| `onigiri setup --undo` | Remove everything Onigiri added to your agents. |
-| `onigiri always` | Stay awake whenever you use Claude Code. You run this, not the agent. |
-| `onigiri always --undo` | Turn that off. |
-| `onigiri help` | Show usage and examples. |
+| `onigiri setup` | Set up your AI agents. You run this, not the agent. |
+| `onigiri setup --status-bar` | Show the reason and time left in Claude Code's status bar (add `--add` if you already have one). |
+| `onigiri always` | Stay awake whenever you use Claude Code (`onigiri always --undo` turns it off). |
+| `onigiri setup --undo` | Remove everything `setup` added. |
+| `onigiri help` | Show every command, with examples. |
 
 **Every request needs a reason**, from agents, scripts and people alike. It is one
 line of up to 80 characters. For `run` the command is the reason (`running npm
@@ -111,14 +112,14 @@ project or per chat.
 ### The easy way: paste this into your agent
 
 **You** run `onigiri setup`, not your agent. The command adds the note below to
-the global instructions file of Claude Code, Codex and Gemini CLI (whichever you
+the global instructions file of Claude Code and Codex (whichever you
 have), and the message hook to Claude Code. The prompt asks your agent to have you run it, and to leave those files
 alone itself. After that, your agent will use Onigiri when the task needs it.
 
 Any agent that can run commands on your Mac can follow the prompt. `setup`
-covers Claude Code, Codex and Gemini CLI; for others, such as Cursor or GitHub
+covers Claude Code and Codex; for others, such as Cursor or GitHub
 Copilot, paste the note below into their global instructions.
-(Chat assistants in a browser, such as ChatGPT or Gemini on the web, can't run
+(Chat assistants in a browser, such as ChatGPT on the web, can't run
 commands on your Mac, so they can't use Onigiri. The prompt makes them say so
 instead of pretending.)
 
@@ -161,8 +162,6 @@ off and cannot run anything else: everything else Codex runs stays in its
 sandbox, and so does Onigiri's `run`, which Codex skips in favour of `on` and
 `done`. Restart Codex after setup.
 
-Gemini CLI gets the note only, and has not been tested with it.
-
 The section below shows the same note on its own, as a fallback if you'd rather
 set it up by hand.
 
@@ -173,7 +172,6 @@ This tells the agent Onigiri exists and when to use it. It goes in your
 
 - Claude Code: `~/.claude/CLAUDE.md`
 - Codex: `~/.codex/AGENTS.md`
-- Gemini CLI: `~/.gemini/GEMINI.md`
 - Cursor: **Settings → Rules → User Rules** (paste it in by hand)
 - Other agents: their global rules or instructions file
 
