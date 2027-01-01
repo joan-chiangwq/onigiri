@@ -87,6 +87,9 @@
   #agents .card ol { margin-top: 0; }
   #agents .card li::marker { font-weight: 700; }
   #agents .card .cmd { margin-top: 12px; }
+  #agents .card > p { font-size: 20px; line-height: 35px; letter-spacing: -0.4px; margin: 18px 0 0; }
+  #agents .card > p b { font-weight: 700; }
+  #agents .card > p code { font-family: var(--mono); font-size: 16px; background: #fff; border-radius: 4px; padding: 2px 6px; }
 
   /* FAQ */
   #faq { padding-top: 93px; scroll-margin-top: 16px; }
@@ -140,7 +143,6 @@
   <nav>
     <a class="site-name" href="#">Stay awake. Use Onigiri.</a>
     <div class="nav-items">
-      <a class="dot" href="#install">Install Onigiri</a>
       <a class="dot" href="#agents">Agentic Use</a>
       <a href="#faq">FAQ</a>
       <a class="btn" href="#install">Install Now</a>
@@ -156,6 +158,7 @@
         <li>Developers running long builds, tests or downloads</li>
         <li>Creatives waiting for exports and renders</li>
         <li>Presenters who can’t have their screen dim mid-talk</li>
+        <li>Anyone who wants to close the lid and keep working</li>
         <li>Anyone who just wants their Mac to stay awake without fiddling aimlessly with System Settings</li>
       </ul>
     </section>
@@ -194,13 +197,13 @@
           <a class="btn download" id="download" href="https://github.com/joan-chiangwq/onigiri/releases/latest">Download 🍙</a>
         </div>
       </div>
-      <p class="dock-note look-up">Look up! A 🍙 appears in your menu bar, at the top right of your screen. Click it and flip the switch to keep your Mac awake.</p>
+      <p class="dock-note look-up">Look up! An 🍙 appears in your menu bar, at the top right of your screen. Click it and flip the switch to keep your Mac awake.</p>
       <p class="dock-note">Don’t see it in your Dock? That’s normal. Onigiri lives only in your menu bar.</p>
     </section>
 
     <section id="agents">
       <h2>Use with AI agents</h2>
-      <p class="agents-intro">Working with an AI agent from Claude Code, Codex, Gemini CLI or Cursor? Onigiri lets the AI agent keep your Mac awake while it works, then nap when it’s done.</p>
+      <p class="agents-intro">Working with Claude Code or Codex? Onigiri lets your agent keep your Mac awake while it works, tells you why, and naps when it’s done.</p>
       <div class="cards stacked">
         <div class="card">
           <ol>
@@ -213,8 +216,10 @@
    /Applications/Onigiri.app/Contents/Helpers/onigiri setup
 4. When I've run it, tell me in plain words what it printed. If I ran it in a terminal, ask me to paste the output.</pre><button class="copy" type="button">Copy</button></div></li>
             <li><b>Paste it into your agent.</b> It will ask you to run one command.</li>
-            <li><b>That’s it.</b> Every project and every chat now knows to keep your Mac awake for long tasks.</li>
+            <li><b>Using Codex?</b> Restart it afterwards.</li>
           </ol>
+          <p><b>That’s it.</b> Every project and every chat now knows to keep your Mac awake for long tasks, and you’ll see a message each time it does, for example:</p>
+          <div class="cmd"><pre>🍙 Onigiri is on: running the test suite. It ends when the command finishes, or after 4h at most.</pre></div>
           <a class="btn guide" href="https://github.com/joan-chiangwq/onigiri/blob/main/AGENT_SETUP.md">Full Agent Setup Guide</a>
         </div>
       </div>
@@ -222,19 +227,24 @@
         <h4>Terminal Commands</h4>
         <table class="cmd-table">
           <tbody>
-          <tr><td><code class="copy-cmd" title="Click to copy">onigiri on</code></td><td>Stay awake for up to 4 hours (the default cap).</td></tr>
-          <tr><td><code class="copy-cmd" title="Click to copy">onigiri on --for &lt;time&gt;</code></td><td>Stay awake for that long: <code>90m</code>, <code>2h</code>, <code>1h30m</code>. 1m to 8h.</td></tr>
-          <tr><td><code class="copy-cmd" title="Click to copy">onigiri on --while &lt;pid&gt;</code></td><td>Stay awake until that process exits (up to 4h, or <code>--for</code>).</td></tr>
-          <tr><td><code class="copy-cmd" title="Click to copy">onigiri run [--for &lt;time&gt;] -- &lt;command&gt;</code></td><td>Run the command, stay awake until it finishes, then nap. Returns the command’s own exit code.</td></tr>
-          <tr><td><code class="copy-cmd" title="Click to copy">onigiri off</code></td><td>End the session an agent started.</td></tr>
-          <tr><td><code class="copy-cmd" title="Click to copy">onigiri status</code></td><td>Say whether the Mac is being kept awake.</td></tr>
-          <tr><td><code class="copy-cmd" title="Click to copy">onigiri setup</code></td><td>Add the Onigiri note to your AI agents. You run this, not the agent.</td></tr>
-          <tr><td><code class="copy-cmd" title="Click to copy">onigiri setup --undo</code></td><td>Remove what <code>setup</code> added.</td></tr>
-          <tr><td><code class="copy-cmd" title="Click to copy">onigiri help</code></td><td>Show usage and examples.</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri run -- &lt;command&gt;</code></td><td>Run the command, stay awake until it finishes, then nap. The command is the reason. Returns the command’s own exit code.</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri run --reason "&lt;why&gt;" --for &lt;time&gt; -- &lt;command&gt;</code></td><td>The same, with your own reason, or a time limit for tasks longer than 4 hours.</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri on --reason "&lt;why&gt;"</code></td><td>Stay awake for up to 4 hours. Every request needs a reason.</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri on --reason "&lt;why&gt;" --for &lt;time&gt;</code></td><td>Stay awake for that long: <code>90m</code>, <code>2h</code>, <code>1h30m</code>. 1m to 8h.</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri on --reason "&lt;why&gt;" --while &lt;pid&gt;</code></td><td>Stay awake while that process runs, for example <code>$PPID</code> or <code>$!</code> (up to 4h, or <code>--for</code>).</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri on --reason "&lt;why&gt;" --while agent</code></td><td>Stay awake only while the agent asking is running.</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri done --while agent</code></td><td>The agent ends its own request when it’s finished (or <code>--while &lt;pid&gt;</code>).</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri off</code></td><td>End every session agents started. Sessions you started stay on.</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri status</code></td><td>Say whether the Mac is being kept awake, and why.</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri setup</code></td><td>Set up your AI agents. You run this, not the agent.</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri setup --status-bar</code></td><td>Show the reason and time left in Claude Code’s status bar (add <code>--add</code> if you already have one).</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri always</code></td><td>Stay awake whenever you use Claude Code (<code>onigiri always --undo</code> turns it off).</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri setup --undo</code></td><td>Remove everything <code>setup</code> added.</td></tr>
+          <tr><td><code class="copy-cmd" title="Click to copy">onigiri help</code></td><td>Show every command, with examples.</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="dock-note look-up">Agents can only turn Onigiri on, end their own session, and check status. They can’t change your settings, and nothing is shared over the internet.</p>
+      <p class="dock-note look-up">Agents can only turn Onigiri on, end their own request, and check status. They can’t change your settings, and nothing is shared over the internet.</p>
     </section>
 
     <section id="faq">
@@ -249,7 +259,7 @@
       </div>
       <div class="qa">
         <h4>Does it collect data?</h4>
-        <p>No, we do not collect any data at all. Onigiri doesn’t change any of your settings. It only asks macOS to stay awake while it’s on. Once a day it checks for updates, which sends no personal information.</p>
+        <p>No, we do not collect any data at all. Onigiri only asks macOS to stay awake while it’s on. To keep working with the lid closed, it turns the Mac’s lid-sleep setting off while it’s on, and puts it back when it naps, even if it crashes. Once a day it checks for updates, which sends no personal information.</p>
       </div>
     </section>
   </main>
