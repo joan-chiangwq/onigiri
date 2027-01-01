@@ -4,9 +4,12 @@ How to let an AI agent (Claude Code, Codex, Gemini CLI, Cursor, or any agent tha
 can run a terminal command) keep your Mac awake with Onigiri, and let it nap again when
 the work is done.
 
+Whenever an agent keeps the Mac awake you are told that it is on, why, and for
+how long.
+
 You stay in charge: clicking the menu bar icon, flipping the switch, setting a
 Timer or pressing your keyboard shortcut always ends or takes over an agent's
-session. Agents can only turn Onigiri on, turn their own session off, and check
+session. Agents can only turn Onigiri on, end their requests, and check
 status. They cannot change settings, and nothing is exposed to the network.
 
 ---
@@ -32,21 +35,34 @@ onigiri status
 You should see `resting`, or `resting (Onigiri is not running)`. Both are fine:
 `on` and `run` start Onigiri in the background if it isn't running.
 
+**After updating Onigiri, run `onigiri setup` again.** Every request now needs a
+reason, and an agent with the older note is refused until it has the new one.
+
 ---
 
 ## 2. Commands
 
 | Command | What it does |
 |---|---|
-| `onigiri on` | Stay awake for up to 4 hours (the default cap). |
-| `onigiri on --for <time>` | Stay awake for that long: `90m`, `2h`, `1h30m`. 1m to 8h. |
-| `onigiri on --while <pid>` | Stay awake until that process exits (up to 4h, or `--for`). |
-| `onigiri run [--for <time>] -- <command>` | Run the command, stay awake until it finishes, then nap. Returns the command's own exit code. |
-| `onigiri off` | End the session an agent started. |
-| `onigiri status` | Say whether the Mac is being kept awake. |
-| `onigiri setup` | Add the Onigiri note to your AI agents. You run this, not the agent. |
-| `onigiri setup --undo` | Remove what `setup` added. |
+| `onigiri on --reason <why>` | Stay awake for up to 4 hours (the default cap). |
+| `onigiri on --reason <why> --for <time>` | Stay awake for that long: `90m`, `2h`, `1h30m`. 1m to 8h. |
+| `onigiri on --reason <why> --while <pid>` | Stay awake while that process runs (up to 4h, or `--for`). |
+| `onigiri run [--reason <why>] [--for <time>] -- <command>` | Run the command, stay awake until it finishes, then nap. Returns the command's own exit code. |
+| `onigiri done --while <pid>` | End your own `on --while` request, without touching anyone else's. |
+| `onigiri off` | End every session agents started. |
+| `onigiri status` | Say whether the Mac is being kept awake, and why. |
+| `onigiri setup` | Add the Onigiri note and message hook to your AI agents. You run this, not the agent. |
+| `onigiri setup --status-bar` | Also show why in Claude Code's status bar. |
+| `onigiri setup --undo` | Remove everything Onigiri added to your agents. |
+| `onigiri always` | Stay awake whenever you use Claude Code. You run this, not the agent. |
+| `onigiri always --undo` | Turn that off. |
 | `onigiri help` | Show usage and examples. |
+
+**Every request needs a reason**, from agents, scripts and people alike. It is one
+line of up to 80 characters. For `run` the command is the reason (`running npm
+test`); `--reason` says it in your own words instead. Only the program name and at
+most one plain word are taken from a command, but that cannot rule out showing
+something private: use `--reason` for commands that carry secrets.
 
 **Use `run` whenever you can.** The Mac stays awake for exactly as long as the
 task runs, and if the task or the agent crashes, Onigiri still goes back to
@@ -58,23 +74,30 @@ For tasks longer than 4 hours, give a time: `onigiri run --for 8h -- <command>`.
 
 ## 3. What the answers mean
 
-Answers are one line. Results go to stdout, errors to stderr.
+Results go to stdout, errors to stderr. `run` prints everything of Onigiri's to
+stderr, so your command's output stays clean.
 
 | Output | Meaning |
 |---|---|
 | `resting` | Not being kept awake. |
-| `awake` / `awake, 1h 12m left` | Being kept awake (with time left, if there is an end). |
+| `awake, 3h 46m left: running the test suite` | Being kept awake, with the time left and why. `(+1 more)` means there are other requests too. |
 | `awake (already on, not changed)` | The user already turned Onigiri on; your request changed nothing. |
 | `paused, battery low` | Battery-saving has paused Onigiri. |
 | `left on: not started by an agent` | `off` refused: the user (or their schedule or Focus) turned it on, so it stays on. |
 | `not started: battery is low` | Refused by battery-saving. `run` does **not** start the command in this case. |
+| `not started: ... needs a reason` | Add `--reason` and try again. |
+| `not started: you switched Onigiri off for this session` | With `always` on, you switched Onigiri off, so the agent's `on` is refused. |
+
+A switch-on also gets one sentence to pass on to you, such as:
+
+`🍙 Onigiri is on, even with the lid closed: running the test suite. It ends when the command finishes, or after 4h at most.`
 
 | Exit code | Meaning |
 |---|---|
 | `0` | OK. |
 | `1` | Other failure. |
-| `2` | Bad usage (unknown command, bad time, no such process). The message includes an example. |
-| `3` | Refused (battery low, or a session the user started). Not an error in your code: carry on, or tell the user. |
+| `2` | Bad usage or no reason (unknown command, bad time, no such process). The message includes an example. |
+| `3` | Refused (battery low, a session the user started, or switched off by the user). Not an error in your code: carry on, or tell the user. |
 | `4` | Onigiri did not respond. |
 | anything else (from `run`) | Your command's own exit code. |
 
@@ -89,7 +112,7 @@ project or per chat.
 
 **You** run `onigiri setup`, not your agent. The command adds the note below to
 the global instructions file of Claude Code, Codex and Gemini CLI (whichever you
-have). The prompt asks your agent to have you run it, and to leave those files
+have), and the message hook to Claude Code. The prompt asks your agent to have you run it, and to leave those files
 alone itself. After that, your agent will use Onigiri when the task needs it.
 
 Any agent that can run commands on your Mac can follow the prompt. `setup`
@@ -131,6 +154,15 @@ It keeps everything already in your files, makes a `.onigiri-backup` copy before
 it first changes one, and prints what it did. Running it again adds nothing
 twice. A note you edited by hand is left as it is.
 
+Codex runs its commands in a sandbox that blocks them from reaching Onigiri. So
+for Codex, setup also adds a rule, `~/.codex/rules/onigiri.rules`, that lets only
+Onigiri's `on`, `done`, `status` and `help` through. They switch Onigiri on or
+off and cannot run anything else: everything else Codex runs stays in its
+sandbox, and so does Onigiri's `run`, which Codex skips in favour of `on` and
+`done`. Restart Codex after setup.
+
+Gemini CLI gets the note only, and has not been tested with it.
+
 The section below shows the same note on its own, as a fallback if you'd rather
 set it up by hand.
 
@@ -148,24 +180,73 @@ This tells the agent Onigiri exists and when to use it. It goes in your
 ```markdown
 ## Keeping the Mac awake
 Onigiri (`/Applications/Onigiri.app/Contents/Helpers/onigiri`) keeps this Mac awake.
-- At the start of any task that may take more than a few minutes, run
-  `/Applications/Onigiri.app/Contents/Helpers/onigiri on --while $PPID` once. If you're not sure how long it will take,
-  switch it on anyway: it costs nothing and ends by itself. It keeps the Mac
-  awake while you're running and stops by itself when you exit (up to 4
-  hours; add `--for 8h` for longer).
-- Wrap long single commands (builds, test suites, downloads) in
-  `/Applications/Onigiri.app/Contents/Helpers/onigiri run -- <command>`.
-- Don't run `/Applications/Onigiri.app/Contents/Helpers/onigiri off`. Sessions end by themselves, and `off` would also
-  end other agents' sessions.
-- Exit code 3 means the request was refused (battery low, or the user's own
-  session). Carry on and mention it to the user.
+- At the start of each task that may take more than a few minutes, or if you're
+  not sure, run `/Applications/Onigiri.app/Contents/Helpers/onigiri on --reason "<what you are doing>" --while agent`. It
+  keeps the Mac awake while you're running, for up to 4 hours (add `--for 8h`
+  for longer).
+- When the whole task is finished, run `/Applications/Onigiri.app/Contents/Helpers/onigiri done --while agent`. If you are a
+  sub-agent, don't; the main agent does it.
+- Run long single commands (builds, test suites, downloads) in the background as
+  `/Applications/Onigiri.app/Contents/Helpers/onigiri run -- <command>`, and read the first output straight away. In Codex,
+  use `on` and `done` instead.
+- Every time you switch Onigiri on, you MUST give a reason (for `run`, the command
+  is the reason) and tell the user in your next message, before continuing:
+  "🍙 Onigiri is on: [why]. It ends [when], or after [time limit] at most." Never
+  switch it on silently. This applies to both `on` and `run`. Use the sentence
+  Onigiri replies with, even if Onigiri also shows it in the chat.
+  One exception: you already told the user the same reason for work that is still
+  running.
+- If Onigiri replies that it was already on, is not on or is paused, tell the
+  user that.
+- Don't run `/Applications/Onigiri.app/Contents/Helpers/onigiri off`. Sessions end by themselves, and `off` would also end
+  other agents' sessions.
+- If Onigiri replies `not started`, it refused. If it asks for a reason, give one
+  and try again. Otherwise don't retry Onigiri: tell the user and carry on. If it
+  was a `run`, the command did not run, so run it without Onigiri.
+- The user runs `/Applications/Onigiri.app/Contents/Helpers/onigiri setup` and `/Applications/Onigiri.app/Contents/Helpers/onigiri always`, never you.
 - Run `/Applications/Onigiri.app/Contents/Helpers/onigiri help` for everything else.
 ```
 
-### The hook (removed)
+Pasted the note by hand? Replace your old one with this one, using your own path
+to `onigiri` if the app is not in Applications.
 
-The Claude Code hook was removed. If you added it, delete it from
-`~/.claude/settings.json`.
+### The message hook (Claude Code)
+
+`setup` adds three hooks to `~/.claude/settings.json`. They only report: they
+never switch Onigiri on. When this session switches Onigiri on, the sentence is
+posted in the chat, once. Where that is not proven to show (including Remote
+Control), Claude says it instead. Cloud sessions don't run on your Mac and are not
+covered.
+
+### Status bar (optional, Claude Code in a terminal)
+
+```sh
+onigiri setup --status-bar
+```
+
+Shows `🍙 running the test suite, 3h 46m left` while an agent's request is keeping
+the Mac awake, and nothing when resting. If you already have a status bar it is
+left as it is; `onigiri setup --status-bar --add` is your permission to add
+Onigiri's part to it. It never replaces yours.
+
+### Always on while you use Claude Code (optional)
+
+```sh
+onigiri always
+```
+
+Run `onigiri setup` first. Then each message you send switches Onigiri on, with no
+decision by the agent. It ends when Claude Code closes, 2 hours after Claude
+finishes replying with no new message, or 4 hours after your last message,
+whichever is first. The same rules end the agent's own `on` requests tied to
+Claude Code; a `run` command, a watched job or an explicit `--for` keeps its own
+end. It never opens Onigiri: if you quit it, it stays quit.
+
+If you switch Onigiri off (icon, switch, shortcut or `onigiri off`), it stays off
+for the Claude Code sessions it was keeping awake. The agent's `run` still runs
+your command, without keeping the Mac awake. A new session starts fresh.
+
+`onigiri always --undo` turns it off.
 
 ### Agents that run their own background process
 
@@ -173,7 +254,7 @@ If the agent already started a long process, tie Onigiri to it:
 
 ```sh
 long-job &
-onigiri on --while $!
+onigiri on --reason "running the long job" --while $!
 ```
 
 ### Screen-reading (computer-use) agents
@@ -192,20 +273,23 @@ Run this yourself, **before** you uninstall Onigiri:
 /Applications/Onigiri.app/Contents/Helpers/onigiri setup --undo
 ```
 
-It removes the note that `setup` added (and the hook an earlier version added)
-and nothing else. If you set it up by hand, delete the note from your
-instructions file. Nothing else is installed.
+It removes everything Onigiri added: the note, the message hook, `always`, its
+part of your status bar, the Codex rule and the hook an earlier version added. Your own settings
+are left as they are. If you set it up by hand, delete the note from your
+instructions file. If you already deleted the app, the hooks and status bar do
+nothing.
 
 ---
 
 ## 5. Good to know
 
-- **Several agents at once:** Onigiri stays awake until every agent's session has
-  ended. An agent's `onigiri off` ends all of them, which is why the note tells
-  agents not to use it.
-- **Closing the lid or pressing the power button still sleeps the Mac.** Onigiri
-  only stops the Mac from dozing off by itself when it's left idle.
+- **Several agents at once:** Onigiri stays awake until every agent's request has
+  ended. `onigiri off` ends all of them, which is why the note tells agents to use
+  `done` instead.
+- **Closing the lid doesn't stop the work** while Onigiri is on, unless the Mac
+  gets too hot. With another screen connected the Mac may still sleep, so the
+  message then leaves out "even with the lid closed". Pressing the power button still sleeps it.
 - **Battery-saving wins:** if the user's Battery Guard is on and the battery is
   low, agent requests are refused (exit 3).
-- **Nothing is remembered:** agent sessions end if Onigiri quits, and Onigiri
+- **Nothing is remembered:** reasons and agent sessions are gone when Onigiri quits, and Onigiri
   always starts resting.
