@@ -3,21 +3,30 @@
     <channel>
         <title>Onigiri</title>
         <item>
-            <title>3.1</title>
-            <pubDate>Mon, 28 Dec 2026 18:32:22 +0800</pubDate>
-            <sparkle:version>3.1</sparkle:version>
-            <sparkle:shortVersionString>3.1</sparkle:shortVersionString>
+            <title>3.2</title>
+            <pubDate>Fri, 01 Jan 2027 22:13:40 +0800</pubDate>
+            <sparkle:version>3.2</sparkle:version>
+            <sparkle:shortVersionString>3.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>11.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h2>Onigiri 3.1</h2>
-<p>Your AI agents can now keep your Mac awake while they work.</p>
+            <description><![CDATA[<h2>Onigiri 3.2</h2>
+<p><b>Use Onigiri with AI agents? Run <code>onigiri setup</code> again after updating.</b> Agents now have to say why they're keeping your Mac awake, and until you run setup again their requests are turned down. If you pasted the agent note in by hand, copy the new one from the <a href="https://github.com/joan-chiangwq/onigiri#ai-agents">setup guide</a>.</p>
+<p>Close the lid and keep working, and always know why your Mac is awake.</p>
 <ul>
-<li><b>Works with AI agents.</b> Claude Code, Codex, Gemini CLI and other agents that run on your Mac can switch Onigiri on for long tasks. It naps again by itself when they're done. To set it up, open <b>Settings → Sessions → Use with AI Agents</b>, click <b>Copy Setup Prompt</b> and paste it into your agent. You stay in charge: clicking the menu bar icon always takes over. <a href="https://github.com/joan-chiangwq/onigiri#ai-agents">How it works</a></li>
-<li><b>Keyboard shortcut.</b> Toggle Onigiri from anywhere with <b>⌃⌥O</b>. Change it in <b>Settings → Keyboard</b>.</li>
-<li><b>A fresher look.</b> A new time picker, a tidier Duration menu and a shortcut recorder that matches macOS.</li>
-<li><b>Installed with Homebrew?</b> Run <code>brew upgrade --cask onigiri</code> to add the <code>onigiri</code> command to Terminal.</li>
+<li><b>Works with the lid closed.</b> While Onigiri is on, your Mac keeps running when you close the lid, on battery or plugged in. It still sleeps if it gets too hot, and the lid works as normal again if Onigiri ever crashes. On battery with another screen connected, your Mac may still sleep when you close the lid due to macOS restrictions.</li>
+<li><b>You always know why.</b> Every time an agent switches Onigiri on, it tells you why and when it ends: "🍙 Onigiri is on: [why]. It ends [when], or after [time limit] at most."</li>
+<li><b>New commands.</b>
+<ul>
+<li><code>onigiri always</code> keeps your Mac awake whenever you're working with Claude Code. <code>onigiri always --undo</code> turns it off.</li>
+<li><code>onigiri setup --status-bar</code> shows the reason and time left in Claude Code's status bar.</li>
+<li><code>onigiri done</code> lets an agent end its own request when it finishes.</li>
+<li><code>onigiri on --while agent</code> keeps your Mac awake only while that agent is running.</li>
+<li><code>onigiri on --reason "…"</code> is now needed every time. For <code>onigiri run</code>, the command itself is the reason.</li>
+<li><code>onigiri status</code> now also says why your Mac is awake.</li>
+</ul></li>
+<li><b>Codex now works.</b> Setup lets only Onigiri's <code>on</code>, <code>done</code>, <code>status</code> and <code>help</code> commands through Codex's safety sandbox. Restart Codex after running setup.</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/joan-chiangwq/onigiri/releases/download/v3.1/Onigiri-3.1.dmg" length="3715974" type="application/octet-stream" sparkle:edSignature="ZyEJTY7EYLJygVMRCwdL2QzdepJQnO3Ja0Pr6Sr+cDyV6bYtCcGUXKaaSuykinyJoS8qhDIO5vIbxgEAu0tuBw=="/>
+            <enclosure url="https://github.com/joan-chiangwq/onigiri/releases/download/v3.2/Onigiri-3.2.dmg" length="3885288" type="application/octet-stream" sparkle:edSignature="jzAmfRGyApJ54pvIWgTm3HBi7+weTYq0GWx4E0+k02F2008BXZ415W24MVhcQAOMTZucgywqAklXcolIM8gXAg=="/>
         </item>
     </channel>
 </rss>

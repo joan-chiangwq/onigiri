@@ -1,6 +1,6 @@
 cask "onigiri" do
-  version "3.1"
-  sha256 "544a4ecdadc8a886ed8ee6fd024f5485f5fa954844e52de185f9468a7030be43"
+  version "3.2"
+  sha256 "36cef01bc9cea86180e1c81b9301fb8039b1272d2406df83580ced882c3254d1"
 
   url "https://github.com/joan-chiangwq/onigiri/releases/download/v#{version}/Onigiri-#{version}.dmg"
   name "Onigiri"
